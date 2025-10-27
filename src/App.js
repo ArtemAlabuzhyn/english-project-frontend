@@ -1,25 +1,24 @@
-import logo from './logo.svg';
 import './App.css';
+import {BrowserRouter as Router, Routes, Route, Navigate} from "react-router-dom";
+import LoginPage from "./pages/LoginPage";
+import ProfilePage from "./pages/ProfilePage";
+import PrivateRoute from "./component/PrivateRoute";
+
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+      <Router>
+          <Routes>
+              <Route path='/' element={<Navigate to='http://127.0.0.1:8000/api/drf/login/'/>} />
+              <Route path='http://127.0.0.1:8000/api/drf/login/' element={<LoginPage/>}/>
+              <Route path='http://127.0.0.1:8000/api/drf/profile/' element={
+                  <PrivateRoute>
+                      <ProfilePage/>
+                  </PrivateRoute>
+              }/>
+          </Routes>
+      </Router>
   );
 }
-
 export default App;
+
